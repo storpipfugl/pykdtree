@@ -26,17 +26,12 @@ Anne M. Archibald and libANN by David M. Mount and Sunil Arya.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include <float.h>
+#include <math.h>
 
 #define PA(i,d)			(pa[no_dims * pidx[i] + d])
 % for ITYPE in ['int32_t', 'int64_t']:
 #define PASWAP_${ITYPE}(a,b) { u${ITYPE} tmp = pidx[a]; pidx[a] = pidx[b]; pidx[b] = tmp; }
 % endfor
-
-#define IDX_MAX_int32_t UINT32_MAX
-#define IDX_MAX_int64_t UINT64_MAX
-#define DIST_MAX_float FLT_MAX
-#define DIST_MAX_double DBL_MAX
 
 #ifdef _MSC_VER
 #define restrict __restrict
@@ -722,6 +717,8 @@ void search_tree_${DTYPE}_${ITYPE}(Tree_${DTYPE}_${ITYPE} *tree, ${DTYPE} *pa, $
     int64_t local_num_points = (int64_t) num_points;
     Node_${DTYPE}_${ITYPE} *root = (Node_${DTYPE}_${ITYPE} *)tree->root;
 
+    const u${ITYPE} missing_idx = root->n;
+
     /* Queries are OpenMP enabled */
     #pragma omp parallel
     {
@@ -733,8 +730,8 @@ void search_tree_${DTYPE}_${ITYPE}(Tree_${DTYPE}_${ITYPE} *tree, ${DTYPE} *pa, $
         {
             for (j = 0; j < k; j++)
             {
-                closest_idxs[i * k + j] = IDX_MAX_${ITYPE};
-                closest_dists[i * k + j] = DIST_MAX_${DTYPE};
+                closest_idxs[i * k + j] = missing_idx;
+                closest_dists[i * k + j] = INFINITY;
             }
             min_dist = get_min_dist_${DTYPE}(point_coords + no_dims * i, no_dims, bbox);
             search_splitnode_${DTYPE}_${ITYPE}(root, pa, pidx, no_dims, point_coords + no_dims * i, min_dist,

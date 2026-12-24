@@ -26,16 +26,11 @@ Anne M. Archibald and libANN by David M. Mount and Sunil Arya.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include <float.h>
+#include <math.h>
 
 #define PA(i,d)			(pa[no_dims * pidx[i] + d])
 #define PASWAP_int32_t(a,b) { uint32_t tmp = pidx[a]; pidx[a] = pidx[b]; pidx[b] = tmp; }
 #define PASWAP_int64_t(a,b) { uint64_t tmp = pidx[a]; pidx[a] = pidx[b]; pidx[b] = tmp; }
-
-#define IDX_MAX_int32_t UINT32_MAX
-#define IDX_MAX_int64_t UINT64_MAX
-#define DIST_MAX_float FLT_MAX
-#define DIST_MAX_double DBL_MAX
 
 #ifdef _MSC_VER
 #define restrict __restrict
@@ -842,6 +837,8 @@ void search_tree_float_int32_t(Tree_float_int32_t *tree, float *pa, float *point
     int64_t local_num_points = (int64_t) num_points;
     Node_float_int32_t *root = (Node_float_int32_t *)tree->root;
 
+    const uint32_t missing_idx = root->n;
+
     /* Queries are OpenMP enabled */
     #pragma omp parallel
     {
@@ -853,8 +850,8 @@ void search_tree_float_int32_t(Tree_float_int32_t *tree, float *pa, float *point
         {
             for (j = 0; j < k; j++)
             {
-                closest_idxs[i * k + j] = IDX_MAX_int32_t;
-                closest_dists[i * k + j] = DIST_MAX_float;
+                closest_idxs[i * k + j] = missing_idx;
+                closest_dists[i * k + j] = INFINITY;
             }
             min_dist = get_min_dist_float(point_coords + no_dims * i, no_dims, bbox);
             search_splitnode_float_int32_t(root, pa, pidx, no_dims, point_coords + no_dims * i, min_dist,
@@ -1414,6 +1411,8 @@ void search_tree_float_int64_t(Tree_float_int64_t *tree, float *pa, float *point
     int64_t local_num_points = (int64_t) num_points;
     Node_float_int64_t *root = (Node_float_int64_t *)tree->root;
 
+    const uint64_t missing_idx = root->n;
+
     /* Queries are OpenMP enabled */
     #pragma omp parallel
     {
@@ -1425,8 +1424,8 @@ void search_tree_float_int64_t(Tree_float_int64_t *tree, float *pa, float *point
         {
             for (j = 0; j < k; j++)
             {
-                closest_idxs[i * k + j] = IDX_MAX_int64_t;
-                closest_dists[i * k + j] = DIST_MAX_float;
+                closest_idxs[i * k + j] = missing_idx;
+                closest_dists[i * k + j] = INFINITY;
             }
             min_dist = get_min_dist_float(point_coords + no_dims * i, no_dims, bbox);
             search_splitnode_float_int64_t(root, pa, pidx, no_dims, point_coords + no_dims * i, min_dist,
@@ -2055,6 +2054,8 @@ void search_tree_double_int32_t(Tree_double_int32_t *tree, double *pa, double *p
     int64_t local_num_points = (int64_t) num_points;
     Node_double_int32_t *root = (Node_double_int32_t *)tree->root;
 
+    const uint32_t missing_idx = root->n;
+
     /* Queries are OpenMP enabled */
     #pragma omp parallel
     {
@@ -2066,8 +2067,8 @@ void search_tree_double_int32_t(Tree_double_int32_t *tree, double *pa, double *p
         {
             for (j = 0; j < k; j++)
             {
-                closest_idxs[i * k + j] = IDX_MAX_int32_t;
-                closest_dists[i * k + j] = DIST_MAX_double;
+                closest_idxs[i * k + j] = missing_idx;
+                closest_dists[i * k + j] = INFINITY;
             }
             min_dist = get_min_dist_double(point_coords + no_dims * i, no_dims, bbox);
             search_splitnode_double_int32_t(root, pa, pidx, no_dims, point_coords + no_dims * i, min_dist,
@@ -2627,6 +2628,8 @@ void search_tree_double_int64_t(Tree_double_int64_t *tree, double *pa, double *p
     int64_t local_num_points = (int64_t) num_points;
     Node_double_int64_t *root = (Node_double_int64_t *)tree->root;
 
+    const uint64_t missing_idx = root->n;
+
     /* Queries are OpenMP enabled */
     #pragma omp parallel
     {
@@ -2638,8 +2641,8 @@ void search_tree_double_int64_t(Tree_double_int64_t *tree, double *pa, double *p
         {
             for (j = 0; j < k; j++)
             {
-                closest_idxs[i * k + j] = IDX_MAX_int64_t;
-                closest_dists[i * k + j] = DIST_MAX_double;
+                closest_idxs[i * k + j] = missing_idx;
+                closest_dists[i * k + j] = INFINITY;
             }
             min_dist = get_min_dist_double(point_coords + no_dims * i, no_dims, bbox);
             search_splitnode_double_int64_t(root, pa, pidx, no_dims, point_coords + no_dims * i, min_dist,
