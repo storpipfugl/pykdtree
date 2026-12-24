@@ -428,3 +428,21 @@ def test_tree_n_points_n_dim_gt_maxint32():
     assert np.all(idx < data_pts.shape[0])
     assert dist.shape == (3, 4)
     assert dist.dtype == np.float32
+
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+@pytest.mark.parametrize("squared", [False, True])
+@pytest.mark.parametrize(
+    "mask, k, expected_idx, expected_dist",
+    [
+        ([False, True, False], 3, [0, 2, 3], [0, 6, np.inf]),
+        (None, 4, [0, 1, 2, 3], [0, 3, 6, np.inf]),
+        ([True, True, True], 1, [3], [np.inf]),
+    ],
+)
+def test_missing_neighbors_without_a_radius(dtype, squared, mask, k, expected_idx, expected_dist):
+    points = np.array([[0, 0], [3, 0], [6, 0]], dtype=dtype)
+    mask = np.asarray(mask) if mask is not None else None
+    dist, idx = KDTree(points).query(points[:1], k=k, mask=mask, sqr_dists=squared)
+    np.testing.assert_array_equal(idx.ravel(), expected_idx)
+    np.testing.assert_array_equal(dist.ravel(), np.square(expected_dist) if squared else expected_dist)
