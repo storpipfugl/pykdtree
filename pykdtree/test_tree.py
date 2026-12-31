@@ -385,6 +385,17 @@ def test_empty_fail():
     except ValueError as e:
         assert 'non-empty' in str(e), str(e)
 
+def test_query_0d_fail():
+    kdtree = KDTree(data_pts_real)
+    with pytest.raises(ValueError, match='1-D or 2-D'):
+        kdtree.query(np.array(0.5))
+
+def test_query_3d_fail():
+    kdtree = KDTree(data_pts_real)
+    query_pts = np.zeros((2, 3, 3))
+    with pytest.raises(ValueError, match='1-D or 2-D'):
+        kdtree.query(query_pts)
+
 @pytest.mark.skip(reason="Requires ~50G RAM")
 def test_tree_n_lt_maxint32_n_query_k_gt_maxint32():
     # n_points < UINT32_MAX but n_query * k > UINT32_MAX -> still uses 32-bit index

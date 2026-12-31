@@ -231,8 +231,10 @@ cdef class KDTree:
         # Check dimensions
         if query_pts.ndim == 1:
             q_ndim = 1
-        else:
+        elif query_pts.ndim == 2:
             q_ndim = query_pts.shape[1]
+        else:
+            raise ValueError('query_pts must be a 1-D or 2-D array')
 
         if self.ndim != q_ndim:
             raise ValueError('Data and query points must have same dimensions')

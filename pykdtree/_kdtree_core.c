@@ -848,7 +848,7 @@ void search_tree_float_int32_t(Tree_float_int32_t *tree, float *pa, float *point
         /* The low chunk size is important to avoid L2 cache trashing
            for spatial coherent query datasets
         */
-        #pragma omp for private(i, j) schedule(static, 100) nowait
+        #pragma omp for private(i, j, min_dist) schedule(static, 100) nowait
         for (i = 0; i < local_num_points; i++)
         {
             for (j = 0; j < k; j++)
@@ -1420,7 +1420,7 @@ void search_tree_float_int64_t(Tree_float_int64_t *tree, float *pa, float *point
         /* The low chunk size is important to avoid L2 cache trashing
            for spatial coherent query datasets
         */
-        #pragma omp for private(i, j) schedule(static, 100) nowait
+        #pragma omp for private(i, j, min_dist) schedule(static, 100) nowait
         for (i = 0; i < local_num_points; i++)
         {
             for (j = 0; j < k; j++)
@@ -2061,7 +2061,7 @@ void search_tree_double_int32_t(Tree_double_int32_t *tree, double *pa, double *p
         /* The low chunk size is important to avoid L2 cache trashing
            for spatial coherent query datasets
         */
-        #pragma omp for private(i, j) schedule(static, 100) nowait
+        #pragma omp for private(i, j, min_dist) schedule(static, 100) nowait
         for (i = 0; i < local_num_points; i++)
         {
             for (j = 0; j < k; j++)
@@ -2633,7 +2633,7 @@ void search_tree_double_int64_t(Tree_double_int64_t *tree, double *pa, double *p
         /* The low chunk size is important to avoid L2 cache trashing
            for spatial coherent query datasets
         */
-        #pragma omp for private(i, j) schedule(static, 100) nowait
+        #pragma omp for private(i, j, min_dist) schedule(static, 100) nowait
         for (i = 0; i < local_num_points; i++)
         {
             for (j = 0; j < k; j++)

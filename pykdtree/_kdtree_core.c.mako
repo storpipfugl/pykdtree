@@ -728,7 +728,7 @@ void search_tree_${DTYPE}_${ITYPE}(Tree_${DTYPE}_${ITYPE} *tree, ${DTYPE} *pa, $
         /* The low chunk size is important to avoid L2 cache trashing
            for spatial coherent query datasets
         */
-        #pragma omp for private(i, j) schedule(static, 100) nowait
+        #pragma omp for private(i, j, min_dist) schedule(static, 100) nowait
         for (i = 0; i < local_num_points; i++)
         {
             for (j = 0; j < k; j++)
